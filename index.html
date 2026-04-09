@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Whey Pro Analyzer</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="msapplication-TileColor" content="#0a0a0a">
+    <meta name="msapplication-TileImage" content="icons/icon-144x144.png">
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Whey Pro">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png">
+    <link rel="apple-touch-startup-image" href="icons/icon-512x512.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-128x128.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-72x72.png">
+
+    <!-- SEO & Social -->
+    <meta name="description" content="Analise pureza, custo-benefício e qualidade real de suplementos proteicos. Compare Whey Concentrado, Isolado, Hidrolisado e Blend.">
+    <meta name="keywords" content="whey protein, suplemento, analisador, pureza, proteína, academia">
+    <meta name="author" content="Whey Pro Analyzer">
+    <meta property="og:title" content="Whey Pro Analyzer">
+    <meta property="og:description" content="Compare pureza, custo e qualidade real do seu whey protein.">
+    <meta property="og:image" content="icons/icon-512x512.png">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+
+        <!-- Offline Banner -->
+        <div id="offlineBanner">
+            📵 Sem conexão — funcionando offline
+        </div>
+
+        <!-- Update Banner -->
+        <div id="updateBanner">
+            🔄 Nova versão disponível — toque para atualizar
+        </div>
+
+        <!-- Install Banner (A2HS) -->
+        <div id="installBanner">
+            <img src="icons/icon-192x192.png" alt="Whey Pro">
+            <div class="install-text">
+                <strong>Instalar Whey Pro</strong>
+                <span>Adicionar à tela inicial</span>
+            </div>
+            <button id="btnInstall">Instalar</button>
+            <button id="btnDismissInstall" aria-label="Fechar">✕</button>
+        </div>
+
+        <header>
+            <div class="header-logo">
+                <img src="icons/icon-96x96.png" alt="Logo Whey Pro">
+                <h1>Whey Pro Analyzer</h1>
+            </div>
+            <p>Compare pureza, custo e qualidade real</p>
+        </header>
+
+        <section class="card">
+            <!-- Identificação do Produto -->
+            <div class="input-group">
+                <label for="marcaWhey">Marca / Produto</label>
+                <input type="text" id="marcaWhey" placeholder="Ex: Growth, Max Titanium..." autocomplete="off">
+            </div>
+
+            <!-- Seleção do Tipo de Produto -->
+            <div class="input-group">
+                <label for="tipoWhey">Tipo de Whey</label>
+                <select id="tipoWhey">
+                    <option value="concentrado">Concentrado (WPC)</option>
+                    <option value="isolado">Isolado (WPI)</option>
+                    <option value="hidrolisado">Hidrolisado (WPH)</option>
+                    <option value="blend">Blend / Mistura</option>
+                </select>
+            </div>
+
+            <!-- Dados da Porção -->
+            <div class="row">
+                <div class="input-group">
+                    <label for="dose">Dose (g)</label>
+                    <input type="number" id="dose" placeholder="Ex: 30" inputmode="decimal" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="proteina">Proteína (g)</label>
+                    <input type="number" id="proteina" placeholder="Ex: 24" inputmode="decimal" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Dados de Mercado -->
+            <div class="row">
+                <div class="input-group">
+                    <label for="preco">Preço (R$)</label>
+                    <input type="number" id="preco" placeholder="Ex: 150.00" inputmode="decimal" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="pesoTotal">Peso Pote (g)</label>
+                    <input type="number" id="pesoTotal" placeholder="Ex: 900" inputmode="decimal" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Análise de Amino Spiking -->
+            <div class="input-group">
+                <label for="aminoacidos">
+                    BCAA + Glutamina (g)
+                    <small style="display:inline; color:var(--text-dim); text-transform:none; font-weight:400;">(opcional)</small>
+                </label>
+                <input type="number" id="aminoacidos" placeholder="Ex: 5" inputmode="decimal" autocomplete="off">
+            </div>
+
+            <!-- Área de Resultados -->
+            <div id="resultado" class="hidden">
+                <div class="divider"></div>
+                
+                <div class="result-visualization">
+                    <div class="skeleton-circle loading"></div>
+                    
+                    <div class="progress-circle hidden" id="graficoCircular">
+                        <span id="valorPercentual">0%</span>
+                    </div>
+                    
+                    <div class="feedback-economic">
+                        <div class="skeleton-text loading" style="width: 80%; height: 20px;"></div>
+                        <p id="feedbackTexto" class="hidden"></p>
+
+                        <div class="skeleton-text loading" style="width: 60%; height: 16px; margin-top: 8px;"></div>
+                        <div id="wrapperCusto" class="hidden">
+                            <span class="label">Custo/g Prot. Real</span>
+                            <h3 id="valorCusto">R$ 0,00</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="alertaAmino" class="alerta hidden">
+                    <span>⚠️ Suspeita de Amino Spiking</span>
+                </p>
+                
+                <div class="action-buttons">
+                    <button id="btnSalvar">Salvar no Histórico</button>
+                    <button id="btnWhatsApp">
+                        📲 Enviar para WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Histórico de Comparações -->
+        <section id="historicoSection" class="hidden">
+            <h3>Últimas Comparações</h3>
+            <div id="listaHistorico"></div>
+            <button id="btnLimpar" class="btn-text">Limpar Histórico</button>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

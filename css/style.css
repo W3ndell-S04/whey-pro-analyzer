@@ -1,0 +1,489 @@
+/* 
+   WHEY PRO ANALYZER - Consolidated Stylesheet
+   Design: Dark Minimalist / Glassmorphism
+*/
+
+:root {
+    --bg-color: #0a0a0a;
+    --card-bg: #161616;
+    --input-bg: #1f1f1f;
+    --accent-color: #ffffff;
+    --border-color: #2a2a2a;
+    --text-main: #f5f5f5;
+    --text-dim: #a0a0a0;
+    
+    /* Status Colors */
+    --color-baixa: #ff4d4d;
+    --color-media: #ffcc00;
+    --color-alta: #00e676;
+    --color-alerta: #ffa500;
+    --color-whatsapp: #25d366;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+html {
+    /* Previne scroll bounce no iOS */
+    overscroll-behavior: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh; /* suporte a dynamic viewport height mobile */
+    padding: 20px 20px env(safe-area-inset-bottom, 20px);
+    letter-spacing: -0.01em;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding-bottom: 40px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.header-logo img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--accent-color);
+}
+
+header p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+/* Offline Banner */
+#offlineBanner {
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    color: #ffa500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+    display: none;
+    letter-spacing: 0.03em;
+}
+
+#offlineBanner.visible {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Update Banner */
+#updateBanner {
+    background: rgba(0, 230, 118, 0.08);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    color: var(--color-alta);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+    display: none;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+}
+
+#updateBanner.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+#updateBanner:hover {
+    background: rgba(0, 230, 118, 0.15);
+}
+
+/* Install Banner (A2HS) */
+#installBanner {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+#installBanner.visible {
+    display: flex;
+}
+
+#installBanner img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.install-text {
+    flex: 1;
+}
+
+.install-text strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.install-text span {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+
+#btnInstall {
+    background: var(--color-alta);
+    color: #000;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    width: auto;
+}
+
+#btnDismissInstall {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 4px;
+    width: auto;
+    line-height: 1;
+}
+
+/* Card Principal */
+.card {
+    background: var(--card-bg);
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Form Elements */
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px; /* Evita zoom no iOS */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--text-dim);
+    background: #252525;
+    transform: translateY(-1px);
+}
+
+/* Custom Select Arrow */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    cursor: pointer;
+}
+
+/* Visualization & Progress Circle */
+.divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 25px 0;
+}
+
+.result-visualization {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.progress-circle {
+    --progress: 0%;
+    --color: var(--color-baixa);
+    
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(var(--color) var(--progress), #262626 0deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+
+.progress-circle::after {
+    content: "";
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    background-color: var(--card-bg);
+    border-radius: 50%;
+}
+
+#valorPercentual {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #fff;
+    position: relative;
+    z-index: 10;
+    font-variant-numeric: tabular-nums;
+}
+
+.feedback-economic {
+    flex: 1;
+    min-width: 0;
+}
+
+#feedbackTexto {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+}
+
+#valorCusto {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-alta);
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    font-size: 0.9rem;
+    /* Touch-friendly tap target */
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+#btnSalvar {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+#btnSalvar:hover {
+    background: var(--text-main);
+    color: var(--bg-color);
+}
+
+#btnWhatsApp {
+    background: var(--color-whatsapp);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#btnWhatsApp:hover {
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Alerta */
+.alerta {
+    background: rgba(255, 165, 0, 0.08);
+    color: var(--color-alerta);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    margin: 15px 0;
+    border: 1px solid rgba(255, 165, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* History Section */
+#historicoSection {
+    margin-top: 40px;
+}
+
+#historicoSection h3 {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hist-item {
+    background: rgba(255,255,255,0.02);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.4s ease-out;
+}
+
+.hist-item .marca-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    text-decoration: underline;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: block;
+    margin: 10px auto;
+    min-height: 44px;
+}
+
+/* Skeleton Shimmer */
+.loading {
+    background: #262626;
+    background-image: linear-gradient(90deg, #262626 0px, #333 40px, #262626 80px);
+    background-size: 600px 100%;
+    animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-circle { width: 110px; height: 110px; border-radius: 50%; flex-shrink: 0; }
+.skeleton-text { border-radius: 4px; margin-bottom: 8px; }
+
+/* Utils */
+.hidden { display: none !important; }
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .result-visualization {
+        flex-direction: column;
+        text-align: center;
+    }
+    .card { padding: 20px; }
+}
+
+/* Modo standalone PWA - ajuste de status bar */
+@media (display-mode: standalone) {
+    body {
+        padding-top: max(24px, env(safe-area-inset-top));
+    }
+}
